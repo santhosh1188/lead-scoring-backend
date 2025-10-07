@@ -7,6 +7,8 @@ from .models import Offer, Lead, ScoredLead
 from .scoring import score_leads
 from .utils import parse_csv, export_to_csv
 import logging 
+from fastapi import FastAPI
+app = FastAPI()
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

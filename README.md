@@ -1,7 +1,3 @@
-Here’s a **simplified and clean version** of your README — easier to read and perfect for GitHub or submission 👇
-
----
-
 # Lead Scoring Backend
 
 A **FastAPI** backend that scores leads based on product offers and lead data using simple rule-based and mock AI logic.
@@ -20,7 +16,7 @@ It supports:
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/santhosh1188/lead-scoring-backend
 cd lead-scoring-backend
 ```
 
@@ -155,14 +151,23 @@ Expected result:
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-**Render (Cloud):**
+**Railway:**
+- **Live API**: https://lead-scoring-backend-production-7c4f.up.railway.app
+- **Swagger UI**: https://lead-scoring-backend-production-7c4f.up.railway.app/docs
 
-* Install: `pip install -r requirements.txt`
-* Start: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+### Setup
+1. Clone: `git clone https://github.com/santhosh1188/lead-scoring-backend`
+2. Install: `pip install -r requirements.txt`
+3. Run: `uvicorn app.main:app --reload --host 0.0.0.0 --port 8000`
 
-**Docker:**
-Use the provided `Dockerfile` for container deployment.
-
+### API Usage (cURL)
+```bash
+curl -X POST "https://lead-scoring-backend-production-7c4f.up.railway.app/offer" -H "Content-Type: application/json" -d "{\"name\": \"AI Outreach Automation\", \"value_props\": [\"24/7 outreach\", \"6x more meetings\"], \"ideal_use_cases\": [\"B2B SaaS mid-market\"]}"
+curl -X POST "https://lead-scoring-backend-production-7c4f.up.railway.app/leads/upload" -F "file=@leads.csv"
+curl -X POST "https://lead-scoring-backend-production-7c4f.up.railway.app/score"
+curl "https://lead-scoring-backend-production-7c4f.up.railway.app/results"
 ---
 
 ## 📤 Submission
+### GitHub
+-**Link**: https://github.com/santhosh1188/lead-scoring-backend

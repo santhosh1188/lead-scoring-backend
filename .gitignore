@@ -1,5 +1,15 @@
 venv/
 __pycache__/
 *.pyc
-.env
+*.pyo
+*.pyd
+results.csv
+invalid.csv
 *.log
+.env
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db

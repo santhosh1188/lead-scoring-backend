@@ -3,12 +3,11 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 import pandas as pd
 from typing import List
-from .models import Offer, Lead, ScoredLead
-from .scoring import score_leads
-from .utils import parse_csv, export_to_csv
-import logging 
-from fastapi import FastAPI
-app = FastAPI()
+import logging  
+
+from app.models import Offer, Lead, ScoredLead
+from app.scoring import score_leads
+from app.utils import parse_csv, export_to_csv
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -76,3 +75,7 @@ async def export_results():
         raise HTTPException(status_code=400, detail="No scored leads available")
     csv_content = export_to_csv(scored_leads)
     return JSONResponse(content={"csv": csv_content})
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
